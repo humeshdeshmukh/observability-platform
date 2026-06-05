@@ -413,14 +413,6 @@ DevOps & SRE Practices
 
 ---
 
-## ➡️ Next: Project 3
-
-> **[🛡️ Kubernetes Security Operations Center](../03-kubernetes-security-center/)**
->
-> Protecting the cluster I've been building on. Project 3 adds **Trivy** for image vulnerability scanning, **Falco** for runtime threat detection (reverse shells, privilege escalation, crypto mining), and **OPA/Kyverno** for policy enforcement — all feeding into a **Security dashboard in the same Grafana** we set up here.
-
----
-
 <div align="center">
 
 **Built with ❤️ by Humesh Deshmukh**
