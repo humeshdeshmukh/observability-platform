@@ -1,0 +1,13 @@
+loki:
+  enabled: true
+  persistence:
+    enabled: false
+  isDefault: false
+
+promtail:
+  enabled: true
+  config:
+    logLevel: info
+    serverPort: 3101
+    clients:
+      - url: http://loki.observability.svc.cluster.local:3100/loki/api/v1/push

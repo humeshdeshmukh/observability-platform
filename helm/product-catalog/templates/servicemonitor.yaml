@@ -1,0 +1,22 @@
+{{- if .Values.serviceMonitor.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: {{ include "product-catalog.fullname" . }}
+  namespace: observability
+  labels:
+    {{- include "product-catalog.labels" . | nindent 4 }}
+    release: prometheus-operator
+spec:
+  selector:
+    matchLabels:
+      {{- include "product-catalog.selectorLabels" . | nindent 6 }}
+  namespaceSelector:
+    matchNames:
+      - default
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
+      scrapeTimeout: 10s
+{{- end }}
